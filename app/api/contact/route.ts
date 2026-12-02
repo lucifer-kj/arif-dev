@@ -1,4 +1,13 @@
 import { NextResponse } from "next/server";
+import { personalData } from "@/lib/personal-data";
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
 // Simple in-memory rate limiting: map of IP -> timestamps array
 const rateLimitMap = new Map<string, number[]>();
@@ -48,16 +57,21 @@ export async function POST(request: Request) {
     }
 
     const {
-      name,
+      mode = "study",
+      name = "",
       businessName = "",
       email,
       whatsapp = "",
-      service = "General enquiry",
+      goal = "Brand & Systems Study",
+      bottlenecks = [],
+      service = "Brand & Systems Study",
       budget = "Need guidance",
       timeline = "Flexible",
-      description,
+      description = "",
       hp = "", // Honeypot field
     } = body;
+
+    const isSignup = mode === "signup";
 
     // Honeypot check: Bots filling this hidden field get a silent 200 OK
     if (hp && typeof hp === "string" && hp.trim().length > 0) {
@@ -70,9 +84,13 @@ export async function POST(request: Request) {
     // Validation checks
     const errors: Record<string, string> = {};
 
-    if (!name || typeof name !== "string" || name.trim().length < 2) {
-      errors.name = "Please provide your name (at least 2 characters).";
-    } else if (name.trim().length > 100) {
+    if (!isSignup) {
+      if (!name || typeof name !== "string" || name.trim().length < 2) {
+        errors.name = "Please provide your name (at least 2 characters).";
+      } else if (name.trim().length > 100) {
+        errors.name = "Name must be under 100 characters.";
+      }
+    } else if (name && typeof name === "string" && name.trim().length > 100) {
       errors.name = "Name must be under 100 characters.";
     }
 
@@ -83,14 +101,11 @@ export async function POST(request: Request) {
     }
 
     if (
-      !description ||
-      typeof description !== "string" ||
-      description.trim().length < 10
+      description &&
+      typeof description === "string" &&
+      description.trim().length > 3000
     ) {
-      errors.description =
-        "Please provide a brief description (at least 10 characters).";
-    } else if (description.trim().length > 3000) {
-      errors.description = "Description must be under 3000 characters.";
+      errors.description = "Note must be under 3000 characters.";
     }
 
     if (whatsapp && typeof whatsapp === "string" && whatsapp.trim().length > 30) {
@@ -108,23 +123,78 @@ export async function POST(request: Request) {
       );
     }
 
+    const bottleneckList = Array.isArray(bottlenecks)
+      ? bottlenecks.filter((b): b is string => typeof b === "string" && b.trim().length > 0)
+      : [];
+
     // Process valid submission (log to server console, optional webhook notification)
     const sanitizedData = {
-      name: name.trim(),
+      mode: isSignup ? "signup" : "study",
+      name: typeof name === "string" && name.trim() ? name.trim() : "Subscriber",
       businessName: typeof businessName === "string" ? businessName.trim() : "",
       email: email.trim().toLowerCase(),
       whatsapp: typeof whatsapp === "string" ? whatsapp.trim() : "",
+      goal: typeof goal === "string" ? goal.trim() : "",
+      bottlenecks: bottleneckList,
       service: typeof service === "string" ? service.trim() : "",
       budget: typeof budget === "string" ? budget.trim() : "",
       timeline: typeof timeline === "string" ? timeline.trim() : "",
-      description: description.trim(),
+      description:
+        typeof description === "string" && description.trim()
+          ? description.trim()
+          : isSignup
+          ? "Quick Sign-Up: Workflow breakdowns & updates"
+          : bottleneckList.join(", ") || "Brand & Systems Study request",
       submittedAt: new Date().toISOString(),
       ip,
     };
 
     console.log(
-      `[PROJECT ENQUIRY] from ${sanitizedData.name} <${sanitizedData.email}>: "${sanitizedData.description.slice(0, 100)}..."`
+      `[${isSignup ? "QUICK SIGNUP" : "BRAND STUDY"}] from ${sanitizedData.name} <${sanitizedData.email}>: "${sanitizedData.description.slice(0, 100)}"`
     );
+
+    // Send transactional email via Resend REST API when RESEND_API_KEY is configured
+    const resendApiKey = process.env.RESEND_API_KEY;
+    if (resendApiKey) {
+      const subject = isSignup
+        ? `[Workflow Sign-Up] ${sanitizedData.email}`
+        : `[Brand Study] ${sanitizedData.name} — ${sanitizedData.goal || "Consultation"}`;
+
+      const html = `
+        <h2>${isSignup ? "New Workflow Drops Sign-Up" : "New Brand &amp; Systems Study Request"}</h2>
+        <p><strong>Name:</strong> ${escapeHtml(sanitizedData.name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(sanitizedData.email)}</p>
+        ${sanitizedData.whatsapp ? `<p><strong>WhatsApp / Phone:</strong> ${escapeHtml(sanitizedData.whatsapp)}</p>` : ""}
+        ${!isSignup ? `<p><strong>Goal:</strong> ${escapeHtml(sanitizedData.goal)}</p>` : ""}
+        ${sanitizedData.bottlenecks.length ? `<p><strong>Slowing Them Down:</strong> ${escapeHtml(sanitizedData.bottlenecks.join(", "))}</p>` : ""}
+        <p><strong>Note:</strong> ${escapeHtml(sanitizedData.description)}</p>
+        <p style="color:#666;font-size:12px;">Submitted at ${escapeHtml(sanitizedData.submittedAt)}</p>
+      `;
+
+      try {
+        const emailRes = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${resendApiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            from: process.env.RESEND_FROM_EMAIL || "Arif Portfolio <onboarding@resend.dev>",
+            to: [personalData.email],
+            reply_to: sanitizedData.email,
+            subject,
+            html,
+          }),
+          signal: AbortSignal.timeout(5000),
+        });
+
+        if (!emailRes.ok) {
+          console.error("Resend email delivery error:", await emailRes.text());
+        }
+      } catch (err) {
+        console.error("Resend request failed:", err);
+      }
+    }
 
     // Optional webhook forwarder if configured (e.g. n8n or Discord/Slack alert)
     const notificationWebhook = process.env.CONTACT_WEBHOOK_URL;

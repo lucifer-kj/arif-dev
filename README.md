@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://arif.work"><strong>Website</strong></a> ·
-  <a href="mailto:arif@arif.work"><strong>Email</strong></a> ·
+  <a href="mailto:321arifali@gmail.com"><strong>Email</strong></a> ·
   <a href="https://github.com/lucifer-kj"><strong>GitHub</strong></a>
 </p>
 
