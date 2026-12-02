@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <style>
+    path { fill: #000000; }
+    @media (prefers-color-scheme: dark) {
+      path { fill: #FFFFFF; }
+    }
+  </style>
+  <!-- Upper Apex 'A' -->
+  <polygon points="50,8 74,48 26,48" />
+  <!-- Lower Delta Base 'A' -->
+  <polygon points="50,56 94,88 6,88" />
+</svg>

@@ -1,53 +1,55 @@
-import type { ReactNode } from "react";
-
 import { HeroCtas } from "./hero-ctas";
-import { FadeIn, ScaleUnblur } from "@/components/ui/motion-primitives";
-import { PortraitMorph } from "./portrait-morph";
-
-const PORTRAIT_SRC = "/josh.webp";
-const PORTRAIT_HOVER_SRC = "/josh_wave.webp";
+import { InteractiveWorkflowCanvas } from "./interactive-workflow-canvas";
+import { TechText } from "@/components/ui/tech-text";
+import { ShinyText } from "@/components/ui/shiny-text";
+import { FadeIn } from "@/components/ui/motion-primitives";
+import type { ReactNode } from "react";
 
 export function Hero(): ReactNode {
   return (
-    <section className="relative w-full">
-      <div className="mx-auto w-full max-w-275 px-6 pt-44 pb-24 sm:px-10 sm:pt-56 sm:pb-32">
-        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-8">
-          <FadeIn className="flex flex-col gap-4">
-            <p className="text-[20px] leading-tight tracking-tight font-medium text-foreground">
-              Hey
-              <span aria-hidden="true" className="mx-0.5">
-                👋
-              </span>
-              , I&rsquo;m Josh
-            </p>
+    <section className="relative w-full pt-32 pb-16 sm:pt-40 sm:pb-24 border-b border-border/50">
+      <div className="mx-auto w-full max-w-6xl px-6 sm:px-10">
+        {/* Top Kicker & Live Availability */}
+        <FadeIn className="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <p className="text-xs font-semibold tracking-widest uppercase text-accent">
+            Freelance Web Developer & AI Specialist · Kolkata, India
+          </p>
 
-            <h1 className="text-[2.75rem] font-medium leading-[1.05] tracking-tight text-foreground md:text-[2.5rem] lg:text-[3.65rem]">
-              <span className="block whitespace-nowrap">
-                Design engineer &
-              </span>
-              <span className="block whitespace-nowrap">AI enthusiast</span>
-            </h1>
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            </span>
+            <ShinyText speed={5} className="font-medium">
+              Available for Brand & Systems Studies
+            </ShinyText>
+          </div>
+        </FadeIn>
 
-            <p className="max-w-[34ch] text-[22px] leading-[1.4] tracking-tight text-foreground/65">
-              Independent engineer focused on interfaces that feel calm,
-              considered, and quietly fast.
-            </p>
+        {/* Main Headline with Optical Balance */}
+        <div className="max-w-4xl mb-8">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-foreground leading-[1.08] text-balance">
+            <span className="block">Build better systems.</span>
+            <span className="block text-accent">
+              <TechText text="Run a better business." />
+            </span>
+          </h1>
 
+          <p className="mt-6 text-lg sm:text-xl leading-relaxed text-muted-foreground max-w-3xl text-balance">
+            I help independent brands, e-commerce stores, and growing businesses replace manual chaos
+            with fast Next.js web applications, headless Shopify storefronts, event-driven n8n automations,
+            and practical AI tools.
+          </p>
+
+          <div className="mt-8">
             <HeroCtas />
-          </FadeIn>
-
-          <ScaleUnblur className="flex justify-stretch md:justify-end">
-            <div className="relative aspect-square w-full md:max-w-105 overflow-hidden rounded-4xl border border-foreground/8 bg-background p-1.5 shadow-sm">
-              <div className="relative h-full w-full overflow-hidden rounded-[1.6rem]">
-                <PortraitMorph
-                  srcA={PORTRAIT_SRC}
-                  srcB={PORTRAIT_HOVER_SRC}
-                  alt="Josh portrait"
-                />
-              </div>
-            </div>
-          </ScaleUnblur>
+          </div>
         </div>
+
+        {/* The Live Interactive Workflow Canvas */}
+        <FadeIn delay={0.2} className="mt-12 w-full">
+          <InteractiveWorkflowCanvas />
+        </FadeIn>
       </div>
     </section>
   );

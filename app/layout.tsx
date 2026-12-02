@@ -1,7 +1,10 @@
 import { Nav } from "@/components/layout/nav";
+import { Footer } from "@/components/layout/footer";
+import { FloatingStudyCta } from "@/components/layout/floating-study-cta";
 import { PageBackdrop } from "@/components/layout/page-backdrop";
 import { Providers } from "@/components/layout/providers";
 import { SkipToContent } from "@/components/layout/skip-to-content";
+import { GradualBlur } from "@/components/ui/gradual-blur";
 import { baseMetadata } from "@/lib/metadata";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Geist, Geist_Mono } from "next/font/google";
@@ -37,6 +40,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -47,7 +51,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} min-h-screen bg-background font-sans text-foreground antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} min-h-screen min-h-dvh bg-background font-sans text-foreground antialiased`}
       >
         <Providers>
           <div className="site-frame site-frame--top" aria-hidden="true" />
@@ -61,8 +65,11 @@ export default function RootLayout({
           </svg>
           <SkipToContent />
           <PageBackdrop />
+          <GradualBlur position="top" height="7rem" zIndex={40} className="hidden sm:block" />
           <Nav />
           {children}
+          <FloatingStudyCta />
+          <Footer />
         </Providers>
       </body>
     </html>

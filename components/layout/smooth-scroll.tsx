@@ -28,6 +28,10 @@ export function SmoothScroll({
 
     if (prefersReducedMotion) return;
 
+    // Preserve native hardware-accelerated momentum scrolling on touch devices
+    const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+    if (isTouch) return;
+
     const lenis = new Lenis(LENIS_OPTIONS);
 
     function raf(time: number): void {

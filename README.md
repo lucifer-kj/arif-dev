@@ -1,245 +1,279 @@
-# Portfolio Template
+<p align="center">
+  <img src="./public/arif-banner.png" alt="Arif — Senior Software Engineer & Web Architect" width="100%" />
+</p>
 
-A Next.js 16+ personal portfolio template built around a signature WebGL flow shader, a magnetic morphing portrait, Lenis smooth scroll, and a calm black-and-white design system. Designed for individual designers and engineers who want a brand-ready scaffold with a distinctive look on day one.
+<h3 align="center">
+  Senior Software Engineer · Web Architect · AI Automation
+</h3>
 
-## Features
+<p align="center">
+  <a href="https://arif.work"><strong>Website</strong></a> ·
+  <a href="mailto:arif@arif.work"><strong>Email</strong></a> ·
+  <a href="https://github.com/lucifer-kj"><strong>GitHub</strong></a>
+</p>
 
-- ✅ **Next.js 16+** with App Router
-- ✅ **TypeScript** (strict mode)
-- ✅ **Tailwind CSS v4** with token-driven theming
-- ✅ **Dark Mode** via next-themes (class-based) with view-transition reveal
-- ✅ **Motion** via motion/react with reduced-motion support
-- ✅ **WebGL Flow Shader** — aspect-correct circular fade baked into the fragment, theme-aware bg sync
-- ✅ **Lenis Smooth Scroll** with anchor-link integration
-- ✅ **Portrait Morph** — hover-driven webp swap with magnetic cursor follow
-- ✅ **Polaroid Strip, Skills, Stack, Experience, Education** — co-located content sections for an `/about` route
-- ✅ **Projects Grid** — dribbble-style mockup cards with hover lift and image zoom
-- ✅ **Contact Card** — single-click copy email with hover content swap, embedded shader
-- ✅ **Animated Pill Nav** — spring-animated active indicator, hydration-safe theme toggle
-- ✅ **Site Frame** — fixed top/left/right rails with rounded inner corners
-- ✅ **SEO Ready** — metadata, Open Graph, Twitter cards, sitemap, robots
-- ✅ **Accessibility** — skip links, focus rings, ARIA labels, `prefers-reduced-motion` guards
-- ✅ **Edge Compatible** — no Node-only APIs
+<table width="100%">
+  <tr>
+    <td width="20%"><strong>Focus</strong></td>
+    <td>
+      <img src="https://img.shields.io/badge/Web%20Engineering-1C1917?style=flat-square" height="20" alt="Web Engineering">
+      <img src="https://img.shields.io/badge/E--commerce-1C1917?style=flat-square" height="20" alt="E-commerce">
+      <img src="https://img.shields.io/badge/AI%20Automation-1C1917?style=flat-square" height="20" alt="AI Automation">
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Frontend</strong></td>
+    <td>
+      <img src="https://img.shields.io/badge/Next.js-1C1917?style=flat-square&logo=next.js&logoColor=white" height="20" alt="Next.js">
+      <img src="https://img.shields.io/badge/React-1C1917?style=flat-square&logo=react&logoColor=61DAFB" height="20" alt="React">
+      <img src="https://img.shields.io/badge/TypeScript-1C1917?style=flat-square&logo=typescript&logoColor=3178C6" height="20" alt="TypeScript">
+      <img src="https://img.shields.io/badge/Tailwind_CSS-1C1917?style=flat-square&logo=tailwindcss&logoColor=38BDF8" height="20" alt="Tailwind CSS">
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Backend &amp; Data</strong></td>
+    <td>
+      <img src="https://img.shields.io/badge/Node.js-1C1917?style=flat-square&logo=node.js&logoColor=white" height="20" alt="Node.js">
+      <img src="https://img.shields.io/badge/PostgreSQL-1C1917?style=flat-square&logo=postgresql&logoColor=4169E1" height="20" alt="PostgreSQL">
+      <img src="https://img.shields.io/badge/Supabase-1C1917?style=flat-square&logo=supabase&logoColor=3ECF8E" height="20" alt="Supabase">
+      <img src="https://img.shields.io/badge/Prisma-1C1917?style=flat-square&logo=prisma&logoColor=white" height="20" alt="Prisma">
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Automation &amp; AI</strong></td>
+    <td>
+      <img src="https://img.shields.io/badge/n8n-1C1917?style=flat-square&logo=n8n&logoColor=EA4B71" height="20" alt="n8n">
+      <img src="https://img.shields.io/badge/AI%20Agents-1C1917?style=flat-square" height="20" alt="AI Agents">
+      <img src="https://img.shields.io/badge/LLM%20APIs-1C1917?style=flat-square" height="20" alt="LLM APIs">
+      <img src="https://img.shields.io/badge/Workflow%20Automation-1C1917?style=flat-square" height="20" alt="Workflow Automation">
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Infrastructure</strong></td>
+    <td>
+      <img src="https://img.shields.io/badge/Vercel-1C1917?style=flat-square&logo=vercel&logoColor=white" height="20" alt="Vercel">
+      <img src="https://img.shields.io/badge/CI%2FCD-1C1917?style=flat-square" height="20" alt="CI/CD">
+      <img src="https://img.shields.io/badge/Performance-1C1917?style=flat-square" height="20" alt="Performance">
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Approach</strong></td>
+    <td><code>Performance</code> · <code>Simplicity</code> · <code>Accessibility</code> · <code>Maintainability</code> · <code>Ownership</code></td>
+  </tr>
+</table>
 
-## Sections Included
+## About
 
-- **Nav** — Fixed pill nav with spring-animated active indicator and hydration-safe theme toggle
-- **Hero** — WebGL flow shader backdrop, two-line headline, morphing portrait, magnetic CTAs
-- **Projects** — Grid of dribbble-style project cards with hover lift, image zoom, and external links
-- **About** — Polaroid strip, skills grid, interactive Matter.js stack chips, expandable experience timeline, education list
-- **Contact Card** — Embedded shader, copy-to-clipboard email, secondary social CTAs
-- **Page Backdrop** — Site-wide flow shader, mobile-attenuated, baked radial fade to background
-- **Skip-to-Content** — Keyboard-first accessibility entry point
+I am **Arif**, an independent Senior Software Engineer and Web Architect based in Kolkata, India, working with founders and businesses globally.
 
-## Getting Started
+I operate as a solo individual practitioner—not an agency. When you collaborate with me, you work directly with the engineer responsible for the architecture, implementation, and delivery of your digital product.
 
-### Install dependencies
+I build digital systems around the actual business problem:
+- **Fast mobile experiences** designed for real-world network conditions.
+- **Direct conversion pathways** connecting high-intent visitors to WhatsApp or consultation.
+- **Full client ownership** of source code, intellectual property, and deployment assets.
+- **Predictable delivery** through focused scopes, clear milestones, and direct communication.
 
-```bash
-npm install
+---
+
+## How I Build
+
+```mermaid
+flowchart LR
+    A[Business Problem] --> B[UX + Architecture]
+    B --> C[Next.js / React]
+    C --> D[Backend + Data]
+    D --> E[(PostgreSQL / Supabase)]
+    D --> F[AI + Automation]
+    C --> G[Performance]
+    E --> H[Production]
+    F --> H
+    G --> H
 ```
 
-### Run development server
+> *I don't start with a framework.*  
+> *I start with the problem, reduce the system to what is actually necessary, then build, measure, and ship.*
 
-```bash
-npm run dev
+---
+
+## What I Build
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>⚡ High-Performance Websites</h3>
+      <p>Marketing sites, landing pages, and business websites designed around speed, accessibility, and clear conversion paths.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🛒 E-commerce</h3>
+      <p>D2C storefronts, catalogues, and commerce experiences built for product discovery and purchasing.</p>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🧩 Custom Web Applications</h3>
+      <p>Dashboards, internal tools, SaaS products, and client portals built around specific workflows.</p>
+    </td>
+    <td valign="top">
+      <h3>🧠 AI & Automation</h3>
+      <p>AI-powered workflows, agents, integrations, and operational automations that reduce repetitive work.</p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Commercial Services
+
+- **01 — High-Converting Landing Pages**  
+  Focused experiences for paid traffic, product launches, and customer acquisition, with direct inquiry routing.
+- **02 — Complete Business Websites**  
+  Multi-page digital presence designed to establish credibility, communicate value, and generate qualified enquiries.
+- **03 — Custom Web Applications & E-commerce**  
+  Bespoke platforms, client portals, SaaS interfaces, and storefront experiences engineered around the actual business workflow.
+- **04 — Ongoing Engineering & Performance Defense**  
+  Maintenance, monitoring, updates, and continuous optimization to keep a digital product fast, secure, and resilient.
+
+---
+
+## Selected Work
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>Naaz Book Depot</h4>
+      <p><em>E-commerce · Islamic Books &amp; Publishing</em></p>
+      <p>Online storefront and digital catalogue for an established publishing business.</p>
+      <p><strong>Built around:</strong> product discovery · catalogue structure · commerce</p>
+      <p><a href="https://naazbook.in">Visit naazbook.in →</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <h4>HairCrew</h4>
+      <p><em>D2C · Professional Haircare</em></p>
+      <p>Direct-to-consumer haircare storefront with multi-category product discovery and cart workflows.</p>
+      <p><strong>Built around:</strong> product UX · commerce · responsive delivery</p>
+      <p><a href="https://haircrew.in">Visit haircrew.in →</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h4>Athar Boutique</h4>
+      <p><em>Fashion · Islamic Apparel</em></p>
+      <p>Mobile-first apparel catalogue with a direct-consultation and social-commerce workflow.</p>
+      <p><strong>Built around:</strong> mobile UX · catalogue · customer enquiry flow</p>
+      <p><a href="https://athar-boutique.vercel.app">View project →</a></p>
+    </td>
+    <td valign="top">
+      <h4>Script Forge</h4>
+      <p><em>Software · Developer Tool</em></p>
+      <p>Interactive software utility and web application interface.</p>
+      <p><strong>Built around:</strong> application UX · TypeScript · product interaction</p>
+      <p><a href="https://script-forge-alpha.vercel.app/">View project →</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h4>All Buzz Cleaning × CRUX</h4>
+      <p><em>Local Business · Review Management</em></p>
+      <p>A UK local-service business presence connected with automated review-management workflows.</p>
+      <p><strong>Built around:</strong> local business UX · review workflows · automation</p>
+      <p><a href="https://allbuzzcleaning.vercel.app">View project →</a></p>
+    </td>
+    <td valign="top">
+      <h4>Prasu Techno</h4>
+      <p><em>B2B · Technology</em></p>
+      <p>Corporate web presence focused on communicating industrial technology services and enterprise enquiries.</p>
+      <p><strong>Built around:</strong> B2B communication · responsive UX · lead generation</p>
+      <p><a href="https://prasutechno.com">Visit prasutechno.com →</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h4>Mumma's Bee</h4>
+      <p><em>D2C · E-commerce</em></p>
+      <p>Consumer storefront focused on rapid mobile product discovery.</p>
+      <p><strong>Built around:</strong> product presentation · mobile UX · commerce</p>
+      <p><a href="https://mummasbee.vercel.app">View project →</a></p>
+    </td>
+    <td valign="top">
+      <h4>More in Development</h4>
+      <p><em>Software · Automation · AI</em></p>
+      <p>Additional internal tools, automation systems, and experimental software projects are continuously being built and tested.</p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Engineering Philosophy
+
+### Principles
+
+- **Simplicity over unnecessary complexity**  
+  Use the smallest system that solves the real problem.
+- **Performance is a feature**  
+  Fast interfaces improve usability, accessibility, and conversion.
+- **Client-side JavaScript should earn its place**  
+  Prefer server-first rendering and isolate interactive behaviour where it is actually needed.
+- **Build for ownership**  
+  Projects should remain understandable and maintainable after handover.
+- **Measure what matters**  
+  Validate performance and technical behaviour rather than relying on assumptions.
+
+---
+
+## Technology
+
+| Layer | Tools &amp; Ecosystem |
+|---|---|
+| **Frontend** | Next.js · React · TypeScript · Tailwind CSS · shadcn/ui |
+| **Backend &amp; Data** | Node.js · PostgreSQL · Supabase · Prisma |
+| **AI &amp; Automation** | n8n · AI Agents · LLM APIs · Workflow Automation |
+| **Infrastructure** | Vercel · Cloud Infrastructure · CI/CD · Performance Monitoring |
+
+---
+
+## Development Workflow
+
+```
+01 Understand  ──>  02 Architect  ──>  03 Design  ──>  04 Build  ──>  05 Test  ──>  06 Measure  ──>  07 Ship  ──>  08 Improve
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+*This keeps the engineering process focused on outcomes instead of technology for its own sake.*
 
-## Scripts
+---
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start development server |
-| `npm run build` | Build for production |
-| `npm run start` | Start production server |
-| `npm run lint` | Run ESLint |
-| `npm run lint:fix` | Fix ESLint errors |
-| `npm run format` | Format code with Prettier |
-| `npm run format:check` | Check code formatting |
-| `npm run typecheck` | Run TypeScript type checking |
+## Collaboration
 
-## Project Structure
+Every engagement is structured around:
+- **Direct communication**: Work directly with the engineer doing the build.
+- **Transparent milestones**: Clear scope, milestones, and delivery expectations.
+- **Complete ownership**: Source code and project assets remain yours.
+- **Focused engineering**: No unnecessary layers or agency handoffs.
+- **Performance mindset**: Speed and usability are considered throughout the build.
 
-```
-├── app/
-│   ├── about/                       # About route
-│   ├── projects/                    # Projects route
-│   ├── globals.css                  # Design tokens, frame, project-card styles
-│   ├── layout.tsx                   # Root layout with providers, nav, backdrop
-│   ├── page.tsx                     # Home page
-│   ├── robots.ts                    # Dynamic robots.txt
-│   ├── sitemap.ts                   # Dynamic sitemap
-│   ├── icon.svg                     # Favicon
-│   └── apple-icon.svg               # Apple touch icon
-├── components/
-│   ├── about/
-│   │   ├── education.tsx            # Education list with bordered logo squares
-│   │   ├── experience.tsx           # Expandable timeline with fade-mask collapse
-│   │   ├── polaroid-strip.tsx       # Tilted polaroid photos with dotted backs
-│   │   ├── skills.tsx               # Skills grid
-│   │   └── stack.tsx                # Matter.js physics-driven tech chips
-│   ├── contact/
-│   │   ├── contact-button.tsx       # Click-to-copy email button
-│   │   ├── contact-card.tsx         # Shader-backed contact card
-│   │   └── contact-card-ctas.tsx    # Social CTAs
-│   ├── hero/
-│   │   ├── hero.tsx                 # Hero layout and copy
-│   │   ├── hero-ctas.tsx            # Magnetic primary/secondary CTAs
-│   │   └── portrait-morph.tsx       # Hover-swap portrait with magnetic follow
-│   ├── layout/
-│   │   ├── nav.tsx                  # Pill nav with theme toggle
-│   │   ├── page-backdrop.tsx        # Site-wide shader backdrop
-│   │   ├── providers.tsx            # Theme + smooth-scroll providers
-│   │   ├── skip-to-content.tsx      # Skip link for a11y
-│   │   └── smooth-scroll.tsx        # Lenis smooth-scroll wrapper
-│   ├── projects/
-│   │   └── projects.tsx             # Projects grid
-│   ├── shaders/
-│   │   └── shader-flow.tsx          # WebGL flow shader (raw OGL)
-│   └── ui/
-│       ├── dotted-pattern.tsx       # Shared dotted texture
-│       └── motion-primitives.tsx    # FadeIn, ScaleUnblur entrance helpers
-├── lib/
-│   ├── config.ts                    # Site config
-│   ├── metadata.ts                  # SEO metadata utilities
-│   └── motion.tsx                   # Motion components & hooks
-└── public/
-    ├── josh.webp                    # Default portrait
-    ├── josh_wave.webp               # Hover portrait
-    ├── linkedin.svg                 # Social icon
-    ├── x.svg                        # Social icon
-    └── site.webmanifest             # PWA manifest
-```
+---
 
-## Customization
+## Connect
 
-### 1. Update Site Configuration
+<p align="center">
+  <a href="https://arif.work">
+    <img src="https://img.shields.io/badge/Portfolio-1C1917?style=flat-square&logo=googlechrome&logoColor=white" height="20" alt="Portfolio" />
+  </a>
+  &nbsp;
+  <a href="mailto:arif@arif.work">
+    <img src="https://img.shields.io/badge/Email-1C1917?style=flat-square&logo=gmail&logoColor=white" height="20" alt="Email" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/lucifer-kj">
+    <img src="https://img.shields.io/badge/GitHub-1C1917?style=flat-square&logo=github&logoColor=white" height="20" alt="GitHub" />
+  </a>
+</p>
 
-Edit `lib/metadata.ts` to update:
-- Site name, description, and URL
-- Social media handles
-- Keywords and authors
+<p align="center">
+  <strong>Build something useful.</strong>
+</p>
 
-The default `siteConfig.url` is `https://example.com` — replace it with your production URL before deploying so OpenGraph and the sitemap emit correct absolute URLs.
-
-### 2. Replace Brand & Portrait
-
-- Swap `public/josh.webp` and `public/josh_wave.webp` with your own default + hover portraits. Keep both files the same dimensions and aspect ratio for a clean morph.
-- Update headline, eyebrow, and subtitle copy in `components/hero/hero.tsx`.
-- Update social handles and email in `components/contact/contact-card.tsx` and `components/contact/contact-card-ctas.tsx`.
-
-### 3. Update About Content
-
-All about-page content is co-located in its component file — there is no separate content directory.
-
-- `components/about/polaroid-strip.tsx` — image paths and captions
-- `components/about/skills.tsx` — skill list
-- `components/about/stack.tsx` — tech logos and physics chips
-- `components/about/experience.tsx` — roles, companies, dates, descriptions
-- `components/about/education.tsx` — schools, programs, dates
-
-### 4. Update Projects
-
-Edit the project array in `components/projects/projects.tsx`. Each entry includes a title, description, image (dribbble mockup or your own), and external link.
-
-### 5. Replace Icons
-
-Replace the following files with your brand assets:
-- `app/icon.svg` — Favicon (32x32)
-- `app/apple-icon.svg` — Apple touch icon (180x180)
-- `public/og-image.png` — Open Graph image (1200x630)
-
-### 6. Tune the Shader
-
-The flow shader (`components/shaders/shader-flow.tsx`) is used by both the page backdrop and the contact card. Key knobs (all exposed as props with sensible defaults):
-
-- `colorLowA`, `colorHighA` — palette stops in linear RGB
-- `flowSpeed` — `[x, y]` flow vector
-- `iterations` — domain-warp iteration count (up to 24)
-- `scale` — domain scale
-- `brightness` — output multiplier
-- `fadeCx`, `fadeCy`, `fadeRx`, `fadeRy` — aspect-correct circular fade center and radii. The fade is baked into the fragment shader and reads `--background` from CSS so theme changes are picked up automatically via a `MutationObserver` on `<html>`.
-
-The shader:
-- Caps DPR at `min(devicePixelRatio, 1.25)` for `ShaderFlow`
-- Sizes to host container via `ResizeObserver`
-- Pauses via `IntersectionObserver` when offscreen and on `visibilitychange`
-- Uses `highp` precision; renders a single opaque draw (no CSS mask layers)
-
-### 7. Add Routes
-
-```tsx
-// app/contact/page.tsx
-import { createMetadata } from "@/lib/metadata";
-import type { Metadata } from "next";
-
-export const metadata: Metadata = createMetadata({
-  title: "Contact",
-  description: "Get in touch.",
-  path: "/contact",
-});
-
-export default function ContactPage() {
-  return <main id="main-content">...</main>;
-}
-```
-
-## Design System
-
-### Colors
-
-- `--background` / `--foreground` — Page background and text
-- `--muted` / `--muted-foreground` — Subtle surfaces and secondary text
-- `--border` — Hairline rails and dividers
-- `--ring` — Focus rings
-- `--frame` — Site-frame color (matches `--background`)
-
-The palette is strict black and white. No accent or semantic color hues are used.
-
-### Typography
-
-- **Sans:** Geist Sans
-- **Mono:** Geist Mono
-- **Serif:** Fraunces (used selectively for display headlines)
-
-### Layout Conventions
-
-- Headlines: maximum two lines, no italic, no em-dashes
-- Site frame: fixed top + left + right rails with two top corner cutouts (desktop only; hidden under 850px)
-- Card hovers: project cards use a single resting + single hover shadow tier with translate-y lift
-- No `backdrop-blur` (except the experience collapsed-fade)
-- Cursor: `pointer` on all clickable nav and CTA items
-
-## Accessibility
-
-The template includes:
-- Skip-to-content link
-- Visible focus rings on all interactive elements
-- ARIA labels on toggles, social links, and the contact button
-- `prefers-reduced-motion` guards on the theme toggle view-transition
-- Shaders pause when offscreen and on tab hide
-- Proper heading hierarchy (single `<h1>` per page)
-- WCAG 2.1 AA contrast compliance in both themes
-
-## Performance
-
-- WebGL context cleanup on unmount via `WEBGL_lose_context`
-- Single mount-once shader effect; uniforms updated via refs
-- Shaders pause when offscreen (`IntersectionObserver`) and on tab hide (`visibilitychange`)
-- DPR capped to keep shading cost bounded on retina displays
-- Page-backdrop fade is baked into the fragment shader (single opaque draw, no mask layers)
-- Matter.js is dynamic-imported inside the stack section
-- Lenis smooth scroll runs on a single rAF loop
-- Edge-compatible runtime
-
-## Notes
-
-- The `next.config.ts` `images.remotePatterns` allows `images.unsplash.com` and `cdn.dribbble.com` for the polaroid and project mockups respectively.
-- The portfolio uses a single `@/` path alias.
-- The project image cards use a disclaimer comment at the top of `components/projects/projects.tsx` noting that dribbble mockups are placeholders to be replaced with your own work.
-
-## License
-
-This template is free to use in personal and commercial projects. You may not resell or redistribute the template itself.
+<p align="center">
+  <sub>© 2026 Arif. All rights reserved.</sub>
+</p>

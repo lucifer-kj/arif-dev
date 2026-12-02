@@ -1,4 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#0066FF"/>
-  <path d="M8 12h16M8 16h16M8 20h12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <style>
+    path { fill: #000000; }
+    @media (prefers-color-scheme: dark) { path { fill: #FFFFFF; } }
+  </style>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="
+    M50 6
+    L94 88
+    H69
+    L58 64
+    H42
+    L31 88
+    H6
+    L50 6
+    Z
+    M50 26
+    L62 52
+    H38
+    L50 26
+    Z
+  " />
 </svg>

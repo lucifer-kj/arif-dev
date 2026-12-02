@@ -18,8 +18,9 @@ export function FadeIn({
 }): ReactNode {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
       transition={{ duration, delay, ease: EASE }}
       className={className}
     >
@@ -41,8 +42,9 @@ export function ScaleUnblur({
 }): ReactNode {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.7, filter: "blur(20px)" }}
-      animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+      initial={{ opacity: 0, scale: 0.8, filter: "blur(16px)" }}
+      whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+      viewport={{ once: true, margin: "-40px" }}
       transition={{ duration, delay, ease: EASE }}
       style={{ transformOrigin: "center" }}
       className={className}

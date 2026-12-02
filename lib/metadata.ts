@@ -1,25 +1,33 @@
 import type { Metadata } from "next";
+import { personalData } from "@/lib/personal-data";
 
 export const siteConfig = {
-  name: "Portfolio",
+  name: `${personalData.name} · ${personalData.role}`,
+  shortName: personalData.name,
+  title: "Build better systems. Run a better business.",
   description:
-    "A modern, accessible portfolio template built with Next.js, Tailwind CSS, and TypeScript.",
-  url: "https://example.com",
+    "Freelance web developer and AI specialist based in Kolkata, India. Building high-performance Next.js websites, headless Shopify storefronts, event-driven n8n automations, and practical AI systems.",
+  url: personalData.siteUrl,
   ogImage: "/og-image.png",
-  creator: "@yourhandle",
+  creator: "@arif",
+  location: personalData.location,
   authors: [
     {
-      name: "Your Name",
-      url: "https://example.com",
+      name: personalData.name,
+      url: personalData.siteUrl,
     },
   ],
   keywords: [
-    "portfolio",
-    "personal site",
-    "Next.js",
-    "React",
-    "Tailwind CSS",
-    "TypeScript",
+    "Freelance Web Developer",
+    "AI Specialist",
+    "Next.js Developer",
+    "Headless Shopify Developer",
+    "n8n Workflow Automation",
+    "Kolkata Web Developer",
+    "Full-Stack Web Developer",
+    "Supabase PostgreSQL",
+    "API Integrations",
+    "E-commerce Systems",
   ],
 } as const;
 
@@ -72,9 +80,14 @@ export const baseMetadata: Metadata = {
     creator: siteConfig.creator,
   },
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
-    apple: "/apple-icon.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: [
+      { url: "/apple-icon.svg", type: "image/svg+xml" },
+      { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
   manifest: "/site.webmanifest",
 };

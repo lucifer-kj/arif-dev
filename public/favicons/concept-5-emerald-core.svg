@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <style>
+    .base { fill: #000000; }
+    @media (prefers-color-scheme: dark) {
+      .base { fill: #FFFFFF; }
+    }
+  </style>
+  <!-- Pure Vercel Triangle Silhouette -->
+  <polygon points="50,8 94,88 6,88" class="base" />
+  <!-- Inset Emerald AI Core -->
+  <polygon points="50,52 64,78 36,78" fill="#10B981" />
+</svg>

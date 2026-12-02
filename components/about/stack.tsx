@@ -158,10 +158,15 @@ export function Stack(): ReactNode {
       });
 
       const runner = Runner.create();
+      let isVisible = true;
       Runner.run(runner, engine);
 
       let raf = 0;
       const tick = (): void => {
+        if (!isVisible) {
+          raf = 0;
+          return;
+        }
         for (let i = 0; i < states.length; i++) {
           const s = states[i];
           const el = chipRefs.current[i];
@@ -172,6 +177,26 @@ export function Stack(): ReactNode {
         raf = requestAnimationFrame(tick);
       };
       raf = requestAnimationFrame(tick);
+
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          const inView = entry?.isIntersecting ?? true;
+          if (inView === isVisible) return;
+          isVisible = inView;
+          if (isVisible) {
+            Runner.run(runner, engine);
+            if (!raf) raf = requestAnimationFrame(tick);
+          } else {
+            Runner.stop(runner);
+            if (raf) {
+              cancelAnimationFrame(raf);
+              raf = 0;
+            }
+          }
+        },
+        { threshold: 0.05 }
+      );
+      io.observe(container);
 
       const onResize = (): void => {
         const newW = container.clientWidth;
@@ -196,6 +221,7 @@ export function Stack(): ReactNode {
       ro.observe(container);
 
       cleanup = () => {
+        io.disconnect();
         cancelAnimationFrame(raf);
         ro.disconnect();
         Runner.stop(runner);

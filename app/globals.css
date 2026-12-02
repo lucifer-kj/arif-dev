@@ -3,35 +3,62 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #0a0a0a;
-  --muted: #f5f5f5;
-  --muted-foreground: #737373;
-  --border: #e5e5e5;
-  --ring: #0066ff;
-  --frame: #ffffff;
+  --background: #F3EEE3;
+  --foreground: #111111;
+  --surface: #FFFFFF;
+  --surface-muted: #EAE4D7;
+  --surface-dark: #111111;
+  --surface-dark-foreground: #F3EEE3;
+  --muted: #E5DFD1;
+  --muted-foreground: #524E46;
+  --border: rgba(17, 17, 17, 0.12);
+  --border-strong: rgba(17, 17, 17, 0.28);
+  --border-dark: rgba(243, 238, 227, 0.15);
+  --ring: #BF4413;
+  --accent: #BF4413;
+  --accent-hover: #9E350B;
+  --accent-subtle: rgba(191, 68, 19, 0.12);
+  --frame: #F3EEE3;
   --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #fafafa;
-  --muted: #171717;
-  --muted-foreground: #a3a3a3;
-  --border: #262626;
-  --ring: #3b82f6;
-  --frame: #0a0a0a;
+  --background: #111111;
+  --foreground: #F3EEE3;
+  --surface: #181818;
+  --surface-muted: #222222;
+  --surface-dark: #0A0A0A;
+  --surface-dark-foreground: #F3EEE3;
+  --muted: #242424;
+  --muted-foreground: #A6A097;
+  --border: rgba(243, 238, 227, 0.12);
+  --border-strong: rgba(243, 238, 227, 0.28);
+  --border-dark: rgba(243, 238, 227, 0.12);
+  --ring: #E56730;
+  --accent: #E56730;
+  --accent-hover: #F07843;
+  --accent-subtle: rgba(229, 103, 48, 0.16);
+  --frame: #111111;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-foreground: var(--surface-dark-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-dark: var(--border-dark);
   --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle: var(--accent-subtle);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --font-serif: var(--font-serif);
@@ -61,6 +88,21 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Prevent iOS Safari 16px auto-zoom */
+@media screen and (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+.touch-manipulation {
+  touch-action: manipulation;
 }
 
 .skip-to-content {
@@ -81,6 +123,32 @@ body {
   left: 1rem;
   outline: 2px solid var(--ring);
   outline-offset: 2px;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-33.333%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 4s linear infinite;
 }
 
 .focus-ring:focus-visible {
